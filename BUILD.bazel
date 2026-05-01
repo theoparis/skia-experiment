@@ -1,0 +1,48 @@
+load("@hedron_compile_commands//:refresh_compile_commands.bzl", "refresh_compile_commands")
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+cc_library(
+    name = "graphite_dawn_xcb_app",
+    srcs = ["graphite_dawn_xcb_app.cc"],
+    hdrs = ["graphite_dawn_xcb_app.h"],
+    defines = [
+        "SK_DAWN",
+        "SK_GRAPHITE",
+    ],
+    linkopts = [
+        "-lX11",
+        "-lX11-xcb",
+        "-lxcb",
+    ],
+    deps = [
+        "@dawn//:dawn",
+        "@skia//src/gpu/graphite/dawn:graphite_native_dawn",
+    ],
+)
+
+cc_library(
+    name = "status_bar_ui",
+    srcs = ["status_bar_ui.cc"],
+    hdrs = ["status_bar_ui.h"],
+    deps = [
+        "@skia//:core",
+        "@skia//:fontmgr_fontconfig",
+        "@skia//:freetype_support",
+    ],
+)
+
+cc_binary(
+    name = "graphite_dawn_demo",
+    srcs = ["main.cc"],
+    deps = [
+        ":graphite_dawn_xcb_app",
+        ":status_bar_ui",
+    ],
+)
+
+refresh_compile_commands(
+    name = "refresh_compile_commands",
+    targets = {
+        "//:graphite_dawn_demo": "",
+    },
+)
